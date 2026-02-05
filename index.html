@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdulrahman Yousef | Interactive Resume</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- =========================
+       Internal CSS (Single File)
+       ========================= -->
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --gray: #64748b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    body.dark {
+      background: var(--dark);
+      color: var(--light);
+    }
+
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-weight: 300;
+    }
+
+    .toggle-btn {
+      margin-top: 1rem;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      padding: 0.6rem 1.5rem;
+      border-radius: 25px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button.active,
+    nav button:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 1.5rem;
+      display: none;
+      animation: fade 0.5s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    body.dark .card {
+      background: #020617;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .skill {
+      margin-bottom: 1rem;
+    }
+
+    .progress {
+      background: #e5e7eb;
+      height: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .progress div {
+      height: 100%;
+      background: var(--primary);
+      width: 0;
+      transition: width 1s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Abdulrahman Yousef Al shehri </h1>
+    <p>Database Developer | Business-Oriented Technologist</p>
+    <button class="toggle-btn" onclick="toggleTheme()">Toggle Dark Mode</button>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showSection('about', this)">About</button>
+    <button onclick="showSection('skills', this)">Skills</button>
+    <button onclick="showSection('experience', this)">Experience</button>
+    <button onclick="showSection('projects', this)">Projects</button>
+    <button onclick="showSection('contact', this)">Contact</button>
+  </nav>
+
+  <section id="about" class="active">
+    <div class="card">
+      <h2>About Me</h2>
+      <p>
+       I am Abdulrahman Alshehri CS - Computer Science graduate specialized in Database Development and business-driven technical solutions.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="card">
+      <h2>Skills</h2>
+      <div class="skill">
+        <span>SQL & Database Design</span>
+        <div class="progress"><div data-width="90%"></div></div>
+      </div>
+      <div class="skill">
+        <span>Java & Spring Boot</span>
+        <div class="progress"><div data-width="80%"></div></div>
+      </div>
+      <div class="skill">
+        <span>ERP & System Analysis</span>
+        <div class="progress"><div data-width="85%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="card">
+      <h2>Experience</h2>
+      <ul>
+        <li>Database design and optimization</li>
+        <li>ERP system support</li>
+        <li>Cross-team collaboration</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="card">
+      <h2>Projects</h2>
+      <ul>
+        <li>ERP Management System</li>
+        <li>Smart City & Energy Platform</li>
+        <li>Tourism Recommendation App</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <h2>Contact</h2>
+      <p>Email: a.shehrics@gmail.com</p>
+      <p>LinkedIn: https://www.linkedin.com/feed/</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Abdulrahman Yousef – Interactive Resume .
+  </footer>
+
+  <script>
+    function showSection(id, btn) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (id === 'skills') {
+        document.querySelectorAll('.progress div').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+  </script>
+
+</body>
+</html>
